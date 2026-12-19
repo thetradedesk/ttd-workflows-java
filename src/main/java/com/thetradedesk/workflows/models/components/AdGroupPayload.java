@@ -13,6 +13,7 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class AdGroupPayload {
@@ -21,21 +22,34 @@ public class AdGroupPayload {
     @JsonProperty("adGroup")
     private Optional<? extends AdGroupWorkflow> adGroup;
 
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("adGroupId")
+    private JsonNullable<String> adGroupId;
+
     @JsonCreator
     public AdGroupPayload(
-            @JsonProperty("adGroup") Optional<? extends AdGroupWorkflow> adGroup) {
+            @JsonProperty("adGroup") Optional<? extends AdGroupWorkflow> adGroup,
+            @JsonProperty("adGroupId") JsonNullable<String> adGroupId) {
         Utils.checkNotNull(adGroup, "adGroup");
+        Utils.checkNotNull(adGroupId, "adGroupId");
         this.adGroup = adGroup;
+        this.adGroupId = adGroupId;
     }
     
     public AdGroupPayload() {
-        this(Optional.empty());
+        this(Optional.empty(), JsonNullable.undefined());
     }
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<AdGroupWorkflow> adGroup() {
         return (Optional<AdGroupWorkflow>) adGroup;
+    }
+
+    @JsonIgnore
+    public JsonNullable<String> adGroupId() {
+        return adGroupId;
     }
 
     public static Builder builder() {
@@ -56,6 +70,18 @@ public class AdGroupPayload {
         return this;
     }
 
+    public AdGroupPayload withAdGroupId(String adGroupId) {
+        Utils.checkNotNull(adGroupId, "adGroupId");
+        this.adGroupId = JsonNullable.of(adGroupId);
+        return this;
+    }
+
+    public AdGroupPayload withAdGroupId(JsonNullable<String> adGroupId) {
+        Utils.checkNotNull(adGroupId, "adGroupId");
+        this.adGroupId = adGroupId;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -66,25 +92,29 @@ public class AdGroupPayload {
         }
         AdGroupPayload other = (AdGroupPayload) o;
         return 
-            Utils.enhancedDeepEquals(this.adGroup, other.adGroup);
+            Utils.enhancedDeepEquals(this.adGroup, other.adGroup) &&
+            Utils.enhancedDeepEquals(this.adGroupId, other.adGroupId);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            adGroup);
+            adGroup, adGroupId);
     }
     
     @Override
     public String toString() {
         return Utils.toString(AdGroupPayload.class,
-                "adGroup", adGroup);
+                "adGroup", adGroup,
+                "adGroupId", adGroupId);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
         private Optional<? extends AdGroupWorkflow> adGroup = Optional.empty();
+
+        private JsonNullable<String> adGroupId = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -103,10 +133,23 @@ public class AdGroupPayload {
             return this;
         }
 
+
+        public Builder adGroupId(String adGroupId) {
+            Utils.checkNotNull(adGroupId, "adGroupId");
+            this.adGroupId = JsonNullable.of(adGroupId);
+            return this;
+        }
+
+        public Builder adGroupId(JsonNullable<String> adGroupId) {
+            Utils.checkNotNull(adGroupId, "adGroupId");
+            this.adGroupId = adGroupId;
+            return this;
+        }
+
         public AdGroupPayload build() {
 
             return new AdGroupPayload(
-                adGroup);
+                adGroup, adGroupId);
         }
 
     }
