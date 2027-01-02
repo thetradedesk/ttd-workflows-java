@@ -229,3 +229,13 @@ Based on:
 - [java v0.13.2] .
 ### Releases
 - [Maven Central v0.13.2] https://central.sonatype.com/artifact/com.thetradedesk/workflows/0.13.2 - .
+
+## 2027-01-02 00:15:31
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.14.0] .
+### Releases
+- [Maven Central v0.14.0] https://central.sonatype.com/artifact/com.thetradedesk/workflows/0.14.0 - .

@@ -19,7 +19,7 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("iSpotReachSetting")
-    private Optional<? extends IncrementalReachBrandInput> iSpotReachSetting;
+    private Optional<? extends ISpotReachSettingInput> iSpotReachSetting;
 
 
     @JsonInclude(Include.NON_ABSENT)
@@ -38,7 +38,7 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
 
     @JsonCreator
     public CampaignCreateWorkflowIncrementalReachCampaignSetting(
-            @JsonProperty("iSpotReachSetting") Optional<? extends IncrementalReachBrandInput> iSpotReachSetting,
+            @JsonProperty("iSpotReachSetting") Optional<? extends ISpotReachSettingInput> iSpotReachSetting,
             @JsonProperty("realyticsReachSetting") Optional<? extends RealyticsReachSettingInput> realyticsReachSetting,
             @JsonProperty("tvSquaredReachSetting") Optional<? extends IncrementalReachBrandInput> tvSquaredReachSetting,
             @JsonProperty("sambaAuReachSetting") Optional<? extends IncrementalReachBrandInput> sambaAuReachSetting) {
@@ -59,8 +59,8 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<IncrementalReachBrandInput> iSpotReachSetting() {
-        return (Optional<IncrementalReachBrandInput>) iSpotReachSetting;
+    public Optional<ISpotReachSettingInput> iSpotReachSetting() {
+        return (Optional<ISpotReachSettingInput>) iSpotReachSetting;
     }
 
     @SuppressWarnings("unchecked")
@@ -86,14 +86,14 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
     }
 
 
-    public CampaignCreateWorkflowIncrementalReachCampaignSetting withISpotReachSetting(IncrementalReachBrandInput iSpotReachSetting) {
+    public CampaignCreateWorkflowIncrementalReachCampaignSetting withISpotReachSetting(ISpotReachSettingInput iSpotReachSetting) {
         Utils.checkNotNull(iSpotReachSetting, "iSpotReachSetting");
         this.iSpotReachSetting = Optional.ofNullable(iSpotReachSetting);
         return this;
     }
 
 
-    public CampaignCreateWorkflowIncrementalReachCampaignSetting withISpotReachSetting(Optional<? extends IncrementalReachBrandInput> iSpotReachSetting) {
+    public CampaignCreateWorkflowIncrementalReachCampaignSetting withISpotReachSetting(Optional<? extends ISpotReachSettingInput> iSpotReachSetting) {
         Utils.checkNotNull(iSpotReachSetting, "iSpotReachSetting");
         this.iSpotReachSetting = iSpotReachSetting;
         return this;
@@ -173,7 +173,7 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private Optional<? extends IncrementalReachBrandInput> iSpotReachSetting = Optional.empty();
+        private Optional<? extends ISpotReachSettingInput> iSpotReachSetting = Optional.empty();
 
         private Optional<? extends RealyticsReachSettingInput> realyticsReachSetting = Optional.empty();
 
@@ -186,13 +186,13 @@ public class CampaignCreateWorkflowIncrementalReachCampaignSetting {
         }
 
 
-        public Builder iSpotReachSetting(IncrementalReachBrandInput iSpotReachSetting) {
+        public Builder iSpotReachSetting(ISpotReachSettingInput iSpotReachSetting) {
             Utils.checkNotNull(iSpotReachSetting, "iSpotReachSetting");
             this.iSpotReachSetting = Optional.ofNullable(iSpotReachSetting);
             return this;
         }
 
-        public Builder iSpotReachSetting(Optional<? extends IncrementalReachBrandInput> iSpotReachSetting) {
+        public Builder iSpotReachSetting(Optional<? extends ISpotReachSettingInput> iSpotReachSetting) {
             Utils.checkNotNull(iSpotReachSetting, "iSpotReachSetting");
             this.iSpotReachSetting = iSpotReachSetting;
             return this;

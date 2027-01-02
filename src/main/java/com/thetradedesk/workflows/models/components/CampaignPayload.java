@@ -28,18 +28,26 @@ public class CampaignPayload {
     @JsonProperty("adGroups")
     private JsonNullable<? extends List<AdGroupWorkflow>> adGroups;
 
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("unreadAdGroupIds")
+    private JsonNullable<? extends List<String>> unreadAdGroupIds;
+
     @JsonCreator
     public CampaignPayload(
             @JsonProperty("campaign") Optional<? extends CampaignWorkflow> campaign,
-            @JsonProperty("adGroups") JsonNullable<? extends List<AdGroupWorkflow>> adGroups) {
+            @JsonProperty("adGroups") JsonNullable<? extends List<AdGroupWorkflow>> adGroups,
+            @JsonProperty("unreadAdGroupIds") JsonNullable<? extends List<String>> unreadAdGroupIds) {
         Utils.checkNotNull(campaign, "campaign");
         Utils.checkNotNull(adGroups, "adGroups");
+        Utils.checkNotNull(unreadAdGroupIds, "unreadAdGroupIds");
         this.campaign = campaign;
         this.adGroups = adGroups;
+        this.unreadAdGroupIds = unreadAdGroupIds;
     }
     
     public CampaignPayload() {
-        this(Optional.empty(), JsonNullable.undefined());
+        this(Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     @SuppressWarnings("unchecked")
@@ -52,6 +60,12 @@ public class CampaignPayload {
     @JsonIgnore
     public JsonNullable<List<AdGroupWorkflow>> adGroups() {
         return (JsonNullable<List<AdGroupWorkflow>>) adGroups;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<List<String>> unreadAdGroupIds() {
+        return (JsonNullable<List<String>>) unreadAdGroupIds;
     }
 
     public static Builder builder() {
@@ -84,6 +98,18 @@ public class CampaignPayload {
         return this;
     }
 
+    public CampaignPayload withUnreadAdGroupIds(List<String> unreadAdGroupIds) {
+        Utils.checkNotNull(unreadAdGroupIds, "unreadAdGroupIds");
+        this.unreadAdGroupIds = JsonNullable.of(unreadAdGroupIds);
+        return this;
+    }
+
+    public CampaignPayload withUnreadAdGroupIds(JsonNullable<? extends List<String>> unreadAdGroupIds) {
+        Utils.checkNotNull(unreadAdGroupIds, "unreadAdGroupIds");
+        this.unreadAdGroupIds = unreadAdGroupIds;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -95,20 +121,22 @@ public class CampaignPayload {
         CampaignPayload other = (CampaignPayload) o;
         return 
             Utils.enhancedDeepEquals(this.campaign, other.campaign) &&
-            Utils.enhancedDeepEquals(this.adGroups, other.adGroups);
+            Utils.enhancedDeepEquals(this.adGroups, other.adGroups) &&
+            Utils.enhancedDeepEquals(this.unreadAdGroupIds, other.unreadAdGroupIds);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            campaign, adGroups);
+            campaign, adGroups, unreadAdGroupIds);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CampaignPayload.class,
                 "campaign", campaign,
-                "adGroups", adGroups);
+                "adGroups", adGroups,
+                "unreadAdGroupIds", unreadAdGroupIds);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -117,6 +145,8 @@ public class CampaignPayload {
         private Optional<? extends CampaignWorkflow> campaign = Optional.empty();
 
         private JsonNullable<? extends List<AdGroupWorkflow>> adGroups = JsonNullable.undefined();
+
+        private JsonNullable<? extends List<String>> unreadAdGroupIds = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -148,10 +178,23 @@ public class CampaignPayload {
             return this;
         }
 
+
+        public Builder unreadAdGroupIds(List<String> unreadAdGroupIds) {
+            Utils.checkNotNull(unreadAdGroupIds, "unreadAdGroupIds");
+            this.unreadAdGroupIds = JsonNullable.of(unreadAdGroupIds);
+            return this;
+        }
+
+        public Builder unreadAdGroupIds(JsonNullable<? extends List<String>> unreadAdGroupIds) {
+            Utils.checkNotNull(unreadAdGroupIds, "unreadAdGroupIds");
+            this.unreadAdGroupIds = unreadAdGroupIds;
+            return this;
+        }
+
         public CampaignPayload build() {
 
             return new CampaignPayload(
-                campaign, adGroups);
+                campaign, adGroups, unreadAdGroupIds);
         }
 
     }

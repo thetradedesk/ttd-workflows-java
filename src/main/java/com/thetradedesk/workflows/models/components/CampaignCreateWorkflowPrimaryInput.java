@@ -128,6 +128,26 @@ public class CampaignCreateWorkflowPrimaryInput {
     @JsonProperty("campaignIncrementalReachSetting")
     private Optional<? extends CampaignCreateWorkflowIncrementalReachCampaignSetting> campaignIncrementalReachSetting;
 
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("pharmaOptimizationGoalSettings")
+    private JsonNullable<? extends List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings;
+
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("campaignRetailBrandSettings")
+    private Optional<? extends KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings;
+
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("outcomeGoalType")
+    private Optional<? extends OutcomeGoalTypeInput> outcomeGoalType;
+
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("enableSpendProtection")
+    private JsonNullable<Boolean> enableSpendProtection;
+
     @JsonCreator
     public CampaignCreateWorkflowPrimaryInput(
             @JsonProperty("description") JsonNullable<String> description,
@@ -151,7 +171,11 @@ public class CampaignCreateWorkflowPrimaryInput {
             @JsonProperty("primaryGoal") CampaignWorkflowROIGoalInput primaryGoal,
             @JsonProperty("startDateInUtc") JsonNullable<OffsetDateTime> startDateInUtc,
             @JsonProperty("budget") Optional<? extends CampaignCreateWorkflowBudgetInput> budget,
-            @JsonProperty("campaignIncrementalReachSetting") Optional<? extends CampaignCreateWorkflowIncrementalReachCampaignSetting> campaignIncrementalReachSetting) {
+            @JsonProperty("campaignIncrementalReachSetting") Optional<? extends CampaignCreateWorkflowIncrementalReachCampaignSetting> campaignIncrementalReachSetting,
+            @JsonProperty("pharmaOptimizationGoalSettings") JsonNullable<? extends List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings,
+            @JsonProperty("campaignRetailBrandSettings") Optional<? extends KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings,
+            @JsonProperty("outcomeGoalType") Optional<? extends OutcomeGoalTypeInput> outcomeGoalType,
+            @JsonProperty("enableSpendProtection") JsonNullable<Boolean> enableSpendProtection) {
         Utils.checkNotNull(description, "description");
         Utils.checkNotNull(campaignGroupId, "campaignGroupId");
         Utils.checkNotNull(timeZone, "timeZone");
@@ -174,6 +198,10 @@ public class CampaignCreateWorkflowPrimaryInput {
         Utils.checkNotNull(startDateInUtc, "startDateInUtc");
         Utils.checkNotNull(budget, "budget");
         Utils.checkNotNull(campaignIncrementalReachSetting, "campaignIncrementalReachSetting");
+        Utils.checkNotNull(pharmaOptimizationGoalSettings, "pharmaOptimizationGoalSettings");
+        Utils.checkNotNull(campaignRetailBrandSettings, "campaignRetailBrandSettings");
+        Utils.checkNotNull(outcomeGoalType, "outcomeGoalType");
+        Utils.checkNotNull(enableSpendProtection, "enableSpendProtection");
         this.description = description;
         this.campaignGroupId = campaignGroupId;
         this.timeZone = timeZone;
@@ -196,6 +224,10 @@ public class CampaignCreateWorkflowPrimaryInput {
         this.startDateInUtc = startDateInUtc;
         this.budget = budget;
         this.campaignIncrementalReachSetting = campaignIncrementalReachSetting;
+        this.pharmaOptimizationGoalSettings = pharmaOptimizationGoalSettings;
+        this.campaignRetailBrandSettings = campaignRetailBrandSettings;
+        this.outcomeGoalType = outcomeGoalType;
+        this.enableSpendProtection = enableSpendProtection;
     }
     
     public CampaignCreateWorkflowPrimaryInput(
@@ -210,7 +242,8 @@ public class CampaignCreateWorkflowPrimaryInput {
             Optional.empty(), Optional.empty(), advertiserId,
             name, JsonNullable.undefined(), primaryChannel,
             primaryGoal, JsonNullable.undefined(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), JsonNullable.undefined(), Optional.empty(),
+            Optional.empty(), JsonNullable.undefined());
     }
 
     @JsonIgnore
@@ -329,6 +362,29 @@ public class CampaignCreateWorkflowPrimaryInput {
     @JsonIgnore
     public Optional<CampaignCreateWorkflowIncrementalReachCampaignSetting> campaignIncrementalReachSetting() {
         return (Optional<CampaignCreateWorkflowIncrementalReachCampaignSetting>) campaignIncrementalReachSetting;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings() {
+        return (JsonNullable<List<CampaignWorkflowPharmaOptimizationGoalSettingInput>>) pharmaOptimizationGoalSettings;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings() {
+        return (Optional<KokaiCampaignRetailBrandSettingsInput>) campaignRetailBrandSettings;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<OutcomeGoalTypeInput> outcomeGoalType() {
+        return (Optional<OutcomeGoalTypeInput>) outcomeGoalType;
+    }
+
+    @JsonIgnore
+    public JsonNullable<Boolean> enableSpendProtection() {
+        return enableSpendProtection;
     }
 
     public static Builder builder() {
@@ -582,6 +638,56 @@ public class CampaignCreateWorkflowPrimaryInput {
         return this;
     }
 
+    public CampaignCreateWorkflowPrimaryInput withPharmaOptimizationGoalSettings(List<CampaignWorkflowPharmaOptimizationGoalSettingInput> pharmaOptimizationGoalSettings) {
+        Utils.checkNotNull(pharmaOptimizationGoalSettings, "pharmaOptimizationGoalSettings");
+        this.pharmaOptimizationGoalSettings = JsonNullable.of(pharmaOptimizationGoalSettings);
+        return this;
+    }
+
+    public CampaignCreateWorkflowPrimaryInput withPharmaOptimizationGoalSettings(JsonNullable<? extends List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings) {
+        Utils.checkNotNull(pharmaOptimizationGoalSettings, "pharmaOptimizationGoalSettings");
+        this.pharmaOptimizationGoalSettings = pharmaOptimizationGoalSettings;
+        return this;
+    }
+
+    public CampaignCreateWorkflowPrimaryInput withCampaignRetailBrandSettings(KokaiCampaignRetailBrandSettingsInput campaignRetailBrandSettings) {
+        Utils.checkNotNull(campaignRetailBrandSettings, "campaignRetailBrandSettings");
+        this.campaignRetailBrandSettings = Optional.ofNullable(campaignRetailBrandSettings);
+        return this;
+    }
+
+
+    public CampaignCreateWorkflowPrimaryInput withCampaignRetailBrandSettings(Optional<? extends KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings) {
+        Utils.checkNotNull(campaignRetailBrandSettings, "campaignRetailBrandSettings");
+        this.campaignRetailBrandSettings = campaignRetailBrandSettings;
+        return this;
+    }
+
+    public CampaignCreateWorkflowPrimaryInput withOutcomeGoalType(OutcomeGoalTypeInput outcomeGoalType) {
+        Utils.checkNotNull(outcomeGoalType, "outcomeGoalType");
+        this.outcomeGoalType = Optional.ofNullable(outcomeGoalType);
+        return this;
+    }
+
+
+    public CampaignCreateWorkflowPrimaryInput withOutcomeGoalType(Optional<? extends OutcomeGoalTypeInput> outcomeGoalType) {
+        Utils.checkNotNull(outcomeGoalType, "outcomeGoalType");
+        this.outcomeGoalType = outcomeGoalType;
+        return this;
+    }
+
+    public CampaignCreateWorkflowPrimaryInput withEnableSpendProtection(boolean enableSpendProtection) {
+        Utils.checkNotNull(enableSpendProtection, "enableSpendProtection");
+        this.enableSpendProtection = JsonNullable.of(enableSpendProtection);
+        return this;
+    }
+
+    public CampaignCreateWorkflowPrimaryInput withEnableSpendProtection(JsonNullable<Boolean> enableSpendProtection) {
+        Utils.checkNotNull(enableSpendProtection, "enableSpendProtection");
+        this.enableSpendProtection = enableSpendProtection;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -613,7 +719,11 @@ public class CampaignCreateWorkflowPrimaryInput {
             Utils.enhancedDeepEquals(this.primaryGoal, other.primaryGoal) &&
             Utils.enhancedDeepEquals(this.startDateInUtc, other.startDateInUtc) &&
             Utils.enhancedDeepEquals(this.budget, other.budget) &&
-            Utils.enhancedDeepEquals(this.campaignIncrementalReachSetting, other.campaignIncrementalReachSetting);
+            Utils.enhancedDeepEquals(this.campaignIncrementalReachSetting, other.campaignIncrementalReachSetting) &&
+            Utils.enhancedDeepEquals(this.pharmaOptimizationGoalSettings, other.pharmaOptimizationGoalSettings) &&
+            Utils.enhancedDeepEquals(this.campaignRetailBrandSettings, other.campaignRetailBrandSettings) &&
+            Utils.enhancedDeepEquals(this.outcomeGoalType, other.outcomeGoalType) &&
+            Utils.enhancedDeepEquals(this.enableSpendProtection, other.enableSpendProtection);
     }
     
     @Override
@@ -626,7 +736,8 @@ public class CampaignCreateWorkflowPrimaryInput {
             secondaryGoal, tertiaryGoal, advertiserId,
             name, customLabelNames, primaryChannel,
             primaryGoal, startDateInUtc, budget,
-            campaignIncrementalReachSetting);
+            campaignIncrementalReachSetting, pharmaOptimizationGoalSettings, campaignRetailBrandSettings,
+            outcomeGoalType, enableSpendProtection);
     }
     
     @Override
@@ -653,7 +764,11 @@ public class CampaignCreateWorkflowPrimaryInput {
                 "primaryGoal", primaryGoal,
                 "startDateInUtc", startDateInUtc,
                 "budget", budget,
-                "campaignIncrementalReachSetting", campaignIncrementalReachSetting);
+                "campaignIncrementalReachSetting", campaignIncrementalReachSetting,
+                "pharmaOptimizationGoalSettings", pharmaOptimizationGoalSettings,
+                "campaignRetailBrandSettings", campaignRetailBrandSettings,
+                "outcomeGoalType", outcomeGoalType,
+                "enableSpendProtection", enableSpendProtection);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -702,6 +817,14 @@ public class CampaignCreateWorkflowPrimaryInput {
         private Optional<? extends CampaignCreateWorkflowBudgetInput> budget = Optional.empty();
 
         private Optional<? extends CampaignCreateWorkflowIncrementalReachCampaignSetting> campaignIncrementalReachSetting = Optional.empty();
+
+        private JsonNullable<? extends List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings = JsonNullable.undefined();
+
+        private Optional<? extends KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings = Optional.empty();
+
+        private Optional<? extends OutcomeGoalTypeInput> outcomeGoalType = Optional.empty();
+
+        private JsonNullable<Boolean> enableSpendProtection = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -969,6 +1092,58 @@ public class CampaignCreateWorkflowPrimaryInput {
             return this;
         }
 
+
+        public Builder pharmaOptimizationGoalSettings(List<CampaignWorkflowPharmaOptimizationGoalSettingInput> pharmaOptimizationGoalSettings) {
+            Utils.checkNotNull(pharmaOptimizationGoalSettings, "pharmaOptimizationGoalSettings");
+            this.pharmaOptimizationGoalSettings = JsonNullable.of(pharmaOptimizationGoalSettings);
+            return this;
+        }
+
+        public Builder pharmaOptimizationGoalSettings(JsonNullable<? extends List<CampaignWorkflowPharmaOptimizationGoalSettingInput>> pharmaOptimizationGoalSettings) {
+            Utils.checkNotNull(pharmaOptimizationGoalSettings, "pharmaOptimizationGoalSettings");
+            this.pharmaOptimizationGoalSettings = pharmaOptimizationGoalSettings;
+            return this;
+        }
+
+
+        public Builder campaignRetailBrandSettings(KokaiCampaignRetailBrandSettingsInput campaignRetailBrandSettings) {
+            Utils.checkNotNull(campaignRetailBrandSettings, "campaignRetailBrandSettings");
+            this.campaignRetailBrandSettings = Optional.ofNullable(campaignRetailBrandSettings);
+            return this;
+        }
+
+        public Builder campaignRetailBrandSettings(Optional<? extends KokaiCampaignRetailBrandSettingsInput> campaignRetailBrandSettings) {
+            Utils.checkNotNull(campaignRetailBrandSettings, "campaignRetailBrandSettings");
+            this.campaignRetailBrandSettings = campaignRetailBrandSettings;
+            return this;
+        }
+
+
+        public Builder outcomeGoalType(OutcomeGoalTypeInput outcomeGoalType) {
+            Utils.checkNotNull(outcomeGoalType, "outcomeGoalType");
+            this.outcomeGoalType = Optional.ofNullable(outcomeGoalType);
+            return this;
+        }
+
+        public Builder outcomeGoalType(Optional<? extends OutcomeGoalTypeInput> outcomeGoalType) {
+            Utils.checkNotNull(outcomeGoalType, "outcomeGoalType");
+            this.outcomeGoalType = outcomeGoalType;
+            return this;
+        }
+
+
+        public Builder enableSpendProtection(boolean enableSpendProtection) {
+            Utils.checkNotNull(enableSpendProtection, "enableSpendProtection");
+            this.enableSpendProtection = JsonNullable.of(enableSpendProtection);
+            return this;
+        }
+
+        public Builder enableSpendProtection(JsonNullable<Boolean> enableSpendProtection) {
+            Utils.checkNotNull(enableSpendProtection, "enableSpendProtection");
+            this.enableSpendProtection = enableSpendProtection;
+            return this;
+        }
+
         public CampaignCreateWorkflowPrimaryInput build() {
 
             return new CampaignCreateWorkflowPrimaryInput(
@@ -979,7 +1154,8 @@ public class CampaignCreateWorkflowPrimaryInput {
                 secondaryGoal, tertiaryGoal, advertiserId,
                 name, customLabelNames, primaryChannel,
                 primaryGoal, startDateInUtc, budget,
-                campaignIncrementalReachSetting);
+                campaignIncrementalReachSetting, pharmaOptimizationGoalSettings, campaignRetailBrandSettings,
+                outcomeGoalType, enableSpendProtection);
         }
 
     }
