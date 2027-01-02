@@ -15,7 +15,9 @@ import com.thetradedesk.workflows.models.components.ProblemDetails;
 import com.thetradedesk.workflows.utils.Blob;
 import com.thetradedesk.workflows.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Deprecated;
 import java.lang.Exception;
 import java.lang.Integer;
@@ -28,6 +30,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 @SuppressWarnings("serial")
@@ -55,12 +58,20 @@ public class ProblemDetailsException extends WorkflowsError {
     * the resulting ProblemDetailsException instance will have a null data() value and a non-null deserializationException().
     */
     public static ProblemDetailsException from(HttpResponse<InputStream> response) {
+        byte[] bytes;
         try {
-            byte[] bytes = Utils.extractByteArrayFromBody(response);
+            bytes = Utils.extractByteArrayFromBody(response);
+        } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
+            return new ProblemDetailsException(response.statusCode(), null, response, null, e);
+        }
+        try {
             Data data = Utils.mapper().readValue(bytes, Data.class);
             return new ProblemDetailsException(response.statusCode(), bytes, response, data, null);
         } catch (Exception e) {
-            return new ProblemDetailsException(response.statusCode(), null, response, null, e);
+            return new ProblemDetailsException(response.statusCode(), bytes, response, null, e);
         }
     }
 
@@ -74,6 +85,12 @@ public class ProblemDetailsException extends WorkflowsError {
                 .handle((bytes, err) -> {
                     // if a body read error occurs, we want to transform the exception
                     if (err != null) {
+                        Throwable cause = err instanceof CompletionException && err.getCause() != null
+                                ? err.getCause()
+                                : err;
+                        if (Utils.isRequestTimeout(cause)) {
+                            throw new UncheckedIOException((IOException) cause);
+                        }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
                                 response.statusCode(),

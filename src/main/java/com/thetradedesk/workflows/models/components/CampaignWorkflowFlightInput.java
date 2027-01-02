@@ -38,6 +38,11 @@ public class CampaignWorkflowFlightInput {
 
 
     @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("budgetInOutcomes")
+    private JsonNullable<Long> budgetInOutcomes;
+
+
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("dailyTargetInAdvertiserCurrency")
     private JsonNullable<Double> dailyTargetInAdvertiserCurrency;
 
@@ -52,18 +57,21 @@ public class CampaignWorkflowFlightInput {
             @JsonProperty("endDateExclusiveUTC") JsonNullable<OffsetDateTime> endDateExclusiveUTC,
             @JsonProperty("budgetInAdvertiserCurrency") double budgetInAdvertiserCurrency,
             @JsonProperty("budgetInImpressions") JsonNullable<Long> budgetInImpressions,
+            @JsonProperty("budgetInOutcomes") JsonNullable<Long> budgetInOutcomes,
             @JsonProperty("dailyTargetInAdvertiserCurrency") JsonNullable<Double> dailyTargetInAdvertiserCurrency,
             @JsonProperty("dailyTargetInImpressions") JsonNullable<Long> dailyTargetInImpressions) {
         Utils.checkNotNull(startDateInclusiveUTC, "startDateInclusiveUTC");
         Utils.checkNotNull(endDateExclusiveUTC, "endDateExclusiveUTC");
         Utils.checkNotNull(budgetInAdvertiserCurrency, "budgetInAdvertiserCurrency");
         Utils.checkNotNull(budgetInImpressions, "budgetInImpressions");
+        Utils.checkNotNull(budgetInOutcomes, "budgetInOutcomes");
         Utils.checkNotNull(dailyTargetInAdvertiserCurrency, "dailyTargetInAdvertiserCurrency");
         Utils.checkNotNull(dailyTargetInImpressions, "dailyTargetInImpressions");
         this.startDateInclusiveUTC = startDateInclusiveUTC;
         this.endDateExclusiveUTC = endDateExclusiveUTC;
         this.budgetInAdvertiserCurrency = budgetInAdvertiserCurrency;
         this.budgetInImpressions = budgetInImpressions;
+        this.budgetInOutcomes = budgetInOutcomes;
         this.dailyTargetInAdvertiserCurrency = dailyTargetInAdvertiserCurrency;
         this.dailyTargetInImpressions = dailyTargetInImpressions;
     }
@@ -72,7 +80,8 @@ public class CampaignWorkflowFlightInput {
             OffsetDateTime startDateInclusiveUTC,
             double budgetInAdvertiserCurrency) {
         this(startDateInclusiveUTC, JsonNullable.undefined(), budgetInAdvertiserCurrency,
-            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined());
     }
 
     @JsonIgnore
@@ -93,6 +102,11 @@ public class CampaignWorkflowFlightInput {
     @JsonIgnore
     public JsonNullable<Long> budgetInImpressions() {
         return budgetInImpressions;
+    }
+
+    @JsonIgnore
+    public JsonNullable<Long> budgetInOutcomes() {
+        return budgetInOutcomes;
     }
 
     @JsonIgnore
@@ -146,6 +160,18 @@ public class CampaignWorkflowFlightInput {
         return this;
     }
 
+    public CampaignWorkflowFlightInput withBudgetInOutcomes(long budgetInOutcomes) {
+        Utils.checkNotNull(budgetInOutcomes, "budgetInOutcomes");
+        this.budgetInOutcomes = JsonNullable.of(budgetInOutcomes);
+        return this;
+    }
+
+    public CampaignWorkflowFlightInput withBudgetInOutcomes(JsonNullable<Long> budgetInOutcomes) {
+        Utils.checkNotNull(budgetInOutcomes, "budgetInOutcomes");
+        this.budgetInOutcomes = budgetInOutcomes;
+        return this;
+    }
+
     public CampaignWorkflowFlightInput withDailyTargetInAdvertiserCurrency(double dailyTargetInAdvertiserCurrency) {
         Utils.checkNotNull(dailyTargetInAdvertiserCurrency, "dailyTargetInAdvertiserCurrency");
         this.dailyTargetInAdvertiserCurrency = JsonNullable.of(dailyTargetInAdvertiserCurrency);
@@ -184,6 +210,7 @@ public class CampaignWorkflowFlightInput {
             Utils.enhancedDeepEquals(this.endDateExclusiveUTC, other.endDateExclusiveUTC) &&
             Utils.enhancedDeepEquals(this.budgetInAdvertiserCurrency, other.budgetInAdvertiserCurrency) &&
             Utils.enhancedDeepEquals(this.budgetInImpressions, other.budgetInImpressions) &&
+            Utils.enhancedDeepEquals(this.budgetInOutcomes, other.budgetInOutcomes) &&
             Utils.enhancedDeepEquals(this.dailyTargetInAdvertiserCurrency, other.dailyTargetInAdvertiserCurrency) &&
             Utils.enhancedDeepEquals(this.dailyTargetInImpressions, other.dailyTargetInImpressions);
     }
@@ -192,7 +219,8 @@ public class CampaignWorkflowFlightInput {
     public int hashCode() {
         return Utils.enhancedHash(
             startDateInclusiveUTC, endDateExclusiveUTC, budgetInAdvertiserCurrency,
-            budgetInImpressions, dailyTargetInAdvertiserCurrency, dailyTargetInImpressions);
+            budgetInImpressions, budgetInOutcomes, dailyTargetInAdvertiserCurrency,
+            dailyTargetInImpressions);
     }
     
     @Override
@@ -202,6 +230,7 @@ public class CampaignWorkflowFlightInput {
                 "endDateExclusiveUTC", endDateExclusiveUTC,
                 "budgetInAdvertiserCurrency", budgetInAdvertiserCurrency,
                 "budgetInImpressions", budgetInImpressions,
+                "budgetInOutcomes", budgetInOutcomes,
                 "dailyTargetInAdvertiserCurrency", dailyTargetInAdvertiserCurrency,
                 "dailyTargetInImpressions", dailyTargetInImpressions);
     }
@@ -216,6 +245,8 @@ public class CampaignWorkflowFlightInput {
         private Double budgetInAdvertiserCurrency;
 
         private JsonNullable<Long> budgetInImpressions = JsonNullable.undefined();
+
+        private JsonNullable<Long> budgetInOutcomes = JsonNullable.undefined();
 
         private JsonNullable<Double> dailyTargetInAdvertiserCurrency = JsonNullable.undefined();
 
@@ -266,6 +297,19 @@ public class CampaignWorkflowFlightInput {
         }
 
 
+        public Builder budgetInOutcomes(long budgetInOutcomes) {
+            Utils.checkNotNull(budgetInOutcomes, "budgetInOutcomes");
+            this.budgetInOutcomes = JsonNullable.of(budgetInOutcomes);
+            return this;
+        }
+
+        public Builder budgetInOutcomes(JsonNullable<Long> budgetInOutcomes) {
+            Utils.checkNotNull(budgetInOutcomes, "budgetInOutcomes");
+            this.budgetInOutcomes = budgetInOutcomes;
+            return this;
+        }
+
+
         public Builder dailyTargetInAdvertiserCurrency(double dailyTargetInAdvertiserCurrency) {
             Utils.checkNotNull(dailyTargetInAdvertiserCurrency, "dailyTargetInAdvertiserCurrency");
             this.dailyTargetInAdvertiserCurrency = JsonNullable.of(dailyTargetInAdvertiserCurrency);
@@ -295,7 +339,8 @@ public class CampaignWorkflowFlightInput {
 
             return new CampaignWorkflowFlightInput(
                 startDateInclusiveUTC, endDateExclusiveUTC, budgetInAdvertiserCurrency,
-                budgetInImpressions, dailyTargetInAdvertiserCurrency, dailyTargetInImpressions);
+                budgetInImpressions, budgetInOutcomes, dailyTargetInAdvertiserCurrency,
+                dailyTargetInImpressions);
         }
 
     }
